@@ -112,6 +112,12 @@ Os arquivos em `assets/` são **stock do Pexels**, presentes só para o site nã
 | `assets/estetica.jpg` | lentes e facetas | WebP 800×600 |
 | `assets/casoN-antes/depois.jpg` | casos reais **autorizados** | WebP 800×600, mesmo enquadramento no par |
 | `assets/mapa.jpg` | captura do mapa da localização | WebP 1600×700 |
+| `assets/tratamentos-topo.webp` | consultório da clínica, foto ampla (topo da aba Tratamentos) | WebP 2400×1350 |
+| `assets/especialidade-*.webp` | uma foto por especialidade da aba Tratamentos | WebP 800×600 |
+
+As fotos da aba Tratamentos também são do Pexels (licença livre, sem atribuição):
+topo 6812453, estética 6812501, reabilitação 39377366, implantodontia 6502343,
+ortodontia 11887613, laser 6529113. O número é o ID em `pexels.com/photo/<id>`.
 
 `assets/hero.mp4` e `assets/hero-poster.jpg` sobraram da versão anterior e podem ser removidos.
 

@@ -348,6 +348,9 @@ p + p { margin-top: 1.25em; }
 .hero .btn--ghost:hover { background: var(--gold-light); color: var(--navy-deep); }
 .hero :focus-visible { outline-color: var(--gold-light); }
 
+/* Hero de pagina interna: mais baixo que o da home, que abre o site. */
+.hero--pagina .hero__media img { height: clamp(26rem, 55vh, 34rem); }
+
 /* ===== Blocos de texto ===== */
 .texto-corrido p + p { margin-top: 1.25em; }
 .texto-corrido--claro { color: var(--gray); }
@@ -373,6 +376,27 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .tratamento-card p { color: var(--ink-soft); font-size: .9375rem; }
 .link-seta { font-size: .875rem; color: var(--gold-text); letter-spacing: .04em; }
 .link-seta::after { content: " \2192"; }
+
+/* ===== Especialidades: a aba Tratamentos na estrutura que a Dra. definiu =====
+   Linhas em vez de cards: cinco cards numa grade de tres deixariam um buraco
+   na segunda linha. A foto troca de lado a cada linha; a ordem no HTML
+   (foto, texto) nao muda, entao o leitor de tela le sempre igual. */
+.especialidade {
+  display: grid; gap: 1.75rem 4rem; align-items: center;
+  padding-block: 3rem; border-bottom: 1px solid var(--gray);
+}
+.especialidade:first-child { padding-top: 0; }
+.especialidade:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (min-width: 760px) {
+  .especialidade { grid-template-columns: 5fr 7fr; }
+  .especialidade:nth-child(even) { grid-template-columns: 7fr 5fr; }
+  .especialidade:nth-child(even) img { order: 2; }
+}
+.especialidade img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius); }
+.especialidade h2 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); margin-bottom: 1.25rem; }
+.especialidade .credenciais li { font-size: 1rem; }
+.especialidade a { color: var(--navy); border-bottom: 1px solid var(--gold); }
+.especialidade a:hover { color: var(--gold-text); }
 
 /* ===== Figura emoldurada: filete dourado em vez de sombra ===== */
 .figura-emoldurada { position: relative; }
