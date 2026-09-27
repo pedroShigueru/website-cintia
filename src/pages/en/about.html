@@ -1,6 +1,6 @@
 ---
-title: About Dr. Cíntia Fukuoka | Fukuoka Dental Clinic, São Paulo
-description: Learn about Fukuoka Dental Clinic on Avenida Paulista, São Paulo: the dentist in charge, how we work and the mission behind every appointment.
+title: The clinic on Avenida Paulista | Fukuoka Dental Clinic, São Paulo
+description: Get to know Fukuoka Dental Clinic on Avenida Paulista: the practice, the dentist in charge, how we work and the mission behind every appointment.
 og_type: article
 lang: en
 noindex: true
@@ -9,7 +9,7 @@ alternate_pt: sobre.html
     <section class="section">
       <div class="container split split--invertido">
         <div>
-          <span class="overline">About</span>
+          <span class="overline">The Clinic</span>
           <h1>A clinic built on precision and listening</h1>
           <hr class="rule">
           <p class="lead">Fukuoka Dental Clinic was founded on the conviction that excellent dentistry requires two things in equal measure: technical rigour and time to understand each person.</p>
@@ -39,19 +39,14 @@ alternate_pt: sobre.html
         </figure>
         <div class="perfil">
           <span class="overline">Dentist in charge</span>
-          <h2>{{ site_responsavel }}</h2>
+          <h2>{{ site_responsavel_en }}</h2>
           <hr class="rule">
           <p class="perfil__registro">{{ site_cro }}</p>
-          <p>Every patient arrives with a history and a reason. Time spent listening comes before any treatment proposal, because a plan is only a good plan when it fits the life of the person receiving it.</p>
-          <!-- TROCAR: parágrafo com a formação da Dra., instituição, ano e trajetória.
-               Traduzir a partir do texto validado em português. -->
-          <h3>Education and specialisations</h3>
-          <ul class="credenciais">
-            <li><!-- TROCAR: graduação — instituição e ano --></li>
-            <li><!-- TROCAR: especialização 1 --></li>
-            <li><!-- TROCAR: especialização 2 --></li>
-            <li><!-- TROCAR: certificações e credenciamentos --></li>
-          </ul>
+          <div class="texto-corrido">
+            {{ content_introduction }}
+            <p>Every patient arrives with a history and a reason. Time spent listening comes before any treatment proposal, because a plan is only a good plan when it fits the life of the person receiving it.</p>
+          </div>
+          <p><a class="btn btn--ghost" href="{{ prefixo }}en/dr-cintia.html">Meet Dr. Cíntia</a></p>
         </div>
       </div>
     </section>
@@ -84,10 +79,13 @@ alternate_pt: sobre.html
     </section>
 
     <section class="section">
-      <div class="container container--narrow section-head section-head--center" style="margin-bottom:0">
-        <span class="overline">Philosophy</span>
-        <h2>What guides us</h2>
-        <hr class="rule">
-        <p class="lead">Our practice is guided by ethics, transparency and a commitment to preserving the natural structure of the teeth.</p>
+      <div class="container">
+        <div class="section-head section-head--center">
+          <span class="overline">Philosophy and values</span>
+          <h2>What guides us</h2>
+          <hr class="rule">
+          <p class="lead">Our practice is guided by ethics, transparency and a commitment to preserving the natural structure of the teeth.</p>
+        </div>
+        {{ content_values }}
       </div>
     </section>

@@ -8,7 +8,7 @@ alternate_pt: index.html
 ---
     <section class="hero">
       <div class="hero__media">
-        <img src="{{ prefixo }}assets/hero.webp" alt="Dra. Cíntia Fukuoka treating a patient at the clinic, on Avenida Paulista"
+        <img src="{{ prefixo }}assets/hero.webp" alt="Dr. Cíntia Fukuoka treating a patient at the clinic, on Avenida Paulista"
              width="2400" height="1600" fetchpriority="high" decoding="async">
       </div>
       <div class="container hero__conteudo">
@@ -27,14 +27,14 @@ alternate_pt: index.html
       <div class="container split split--invertido">
         <div class="texto-corrido">
           <span class="overline">About</span>
-          <h2>{{ site_responsavel }}</h2>
+          <h2>{{ site_responsavel_en }}</h2>
           <hr class="rule">
+          {{ content_introduction }}
           <p>Every patient arrives with a history and a reason. At Fukuoka Dental Clinic, the time spent listening comes before any treatment proposal — because a plan is only a good one when it fits the life of the person receiving it.</p>
-          <!-- TROCAR: parágrafo com formação, especializações e tempo de atuação reais da Dra. -->
-          <p><a class="btn btn--ghost" href="{{ prefixo }}en/about.html">Get to know the clinic</a></p>
+          <p><a class="btn btn--ghost" href="{{ prefixo }}en/dr-cintia.html">Meet Dr. Cíntia</a></p>
         </div>
         <figure class="figura-emoldurada reveal">
-          <img src="{{ prefixo }}assets/dra-cintia.webp" alt="Dra. Cíntia Fukuoka at Fukuoka Dental Clinic" width="597" height="720" loading="lazy" decoding="async">
+          <img src="{{ prefixo }}assets/dra-cintia.webp" alt="Dr. Cíntia Fukuoka at Fukuoka Dental Clinic" width="597" height="720" loading="lazy" decoding="async">
         </figure>
       </div>
     </section>
@@ -48,43 +48,43 @@ alternate_pt: index.html
           <p class="lead">From discreet alignment to full rehabilitation, with digital planning and a minimally invasive approach.</p>
         </div>
         <div class="tratamentos-grid">
-          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments/invisalign.html">
-            <img src="{{ prefixo }}assets/invisalign.webp" alt="Clear Invisalign aligner" width="800" height="600" loading="lazy" decoding="async">
+          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments.html#aesthetic">
+            <img src="{{ prefixo }}assets/especialidade-estetica.webp" alt="Shade guide of ceramic dental veneers" width="800" height="600" loading="lazy" decoding="async">
             <div class="tratamento-card__corpo">
-              <h3>Invisalign<sup>&reg;</sup></h3>
-              <p>Clear, removable aligners planned digitally from the start.</p>
+              <h3>Aesthetic Dentistry</h3>
+              <p>Dental veneers, teeth whitening and aesthetic planning.</p>
               <span class="link-seta">Learn more</span>
             </div>
           </a>
-          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments/dental-implants.html">
-            <img src="{{ prefixo }}assets/implantes.webp" alt="Dental implant model" width="800" height="600" loading="lazy" decoding="async">
+          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments.html#rehabilitation">
+            <img src="{{ prefixo }}assets/especialidade-reabilitacao.webp" alt="Fixed dental prosthesis on implants" width="800" height="600" loading="lazy" decoding="async">
             <div class="tratamento-card__corpo">
-              <h3>Dental implants</h3>
-              <p>Tooth replacement with guided surgery and CBCT planning.</p>
+              <h3>Oral Rehabilitation</h3>
+              <p>Aesthetic and functional rehabilitation, prostheses and reconstructions.</p>
               <span class="link-seta">Learn more</span>
             </div>
           </a>
-          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments/teeth-whitening.html">
-            <img src="{{ prefixo }}assets/clareamento.webp" alt="Patient wearing protective glasses during in-office teeth whitening" width="800" height="600" loading="lazy" decoding="async">
+          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments.html#implant-dentistry">
+            <img src="{{ prefixo }}assets/especialidade-implantodontia.webp" alt="Dental implant model with the crown beside it" width="800" height="600" loading="lazy" decoding="async">
             <div class="tratamento-card__corpo">
-              <h3>Teeth whitening</h3>
-              <p>Supervised protocols with sensitivity under control.</p>
+              <h3>Implant Dentistry</h3>
+              <p>Dental implants, guided surgery and bone reconstruction.</p>
               <span class="link-seta">Learn more</span>
             </div>
           </a>
-          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments/oral-rehabilitation.html">
-            <img src="{{ prefixo }}assets/reabilitacao.webp" alt="Fixed dental prosthesis on implants" width="800" height="600" loading="lazy" decoding="async">
+          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments.html#orthodontics">
+            <img src="{{ prefixo }}assets/especialidade-ortodontia.webp" alt="Smiling patient putting in a clear aligner" width="800" height="600" loading="lazy" decoding="async">
             <div class="tratamento-card__corpo">
-              <h3>Oral rehabilitation</h3>
-              <p>Restoring function and appearance in complex cases.</p>
+              <h3>Orthodontics</h3>
+              <p>Invisalign<sup>&reg;</sup> and orthodontics for adults and teenagers.</p>
               <span class="link-seta">Learn more</span>
             </div>
           </a>
-          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments/veneers.html">
-            <img src="{{ prefixo }}assets/estetica.webp" alt="Shade guide of ceramic dental veneers" width="800" height="600" loading="lazy" decoding="async">
+          <a class="tratamento-card reveal" href="{{ prefixo }}en/treatments.html#laser">
+            <img src="{{ prefixo }}assets/especialidade-laser.webp" alt="Dentist wearing protective glasses during a laser procedure" width="800" height="600" loading="lazy" decoding="async">
             <div class="tratamento-card__corpo">
-              <h3>Veneers and laminates</h3>
-              <p>Ceramic laminates that preserve as much natural tooth as possible.</p>
+              <h3>Laser</h3>
+              <p>Laser therapy and clinical applications of laser.</p>
               <span class="link-seta">Learn more</span>
             </div>
           </a>
@@ -100,29 +100,18 @@ alternate_pt: index.html
           <hr class="rule">
         </div>
         {{ avaliacoes_faixa_en }}
-        <p class="centralizado"><a class="btn btn--ghost" href="{{ prefixo }}en/testimonials.html">Read all the reviews</a></p>
       </div>
     </section>
 
-    <section class="section faixa-jp">
-      <div class="container container--narrow section-head section-head--center" style="margin-bottom:0">
-        <span class="overline" lang="ja">日本語対応</span>
-        <h2>Japanese-speaking care</h2>
-        <hr class="rule">
-        <p class="lead">The Japanese community in São Paulo finds care in their own language here, with the technical rigour and courtesy they expect.</p>
-        <p><a class="btn btn--ghost" href="{{ prefixo }}en/japanese-speaking-dentist.html">Learn more</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="mission">
-      <div class="container split">
-        <div class="section-head" style="margin-bottom:0">
-          <span class="overline">Mission</span>
-          <h2>Dentistry has the power to transform lives</h2>
+    <section class="section section--surface faixa-jp">
+      <div class="container faixa-jp__grade">
+        <span class="faixa-jp__marca" lang="ja" aria-hidden="true">日本語対応</span>
+        <div>
+          <span class="overline">Japanese community</span>
+          <h2>Japanese-speaking care</h2>
           <hr class="rule">
-        </div>
-        <div class="texto-corrido">
-          {{ content_mission }}
+          <p class="lead">The Japanese community in São Paulo finds care in their own language here, with the technical rigour and courtesy they expect.</p>
+          <p><a class="btn btn--ghost" href="{{ prefixo }}en/japanese-speaking-dentist.html">About our Japanese-speaking care</a></p>
         </div>
       </div>
     </section>
@@ -135,17 +124,6 @@ alternate_pt: index.html
         <div class="texto-corrido texto-corrido--claro">
           {{ content_philosophy_resumo }}
         </div>
-      </div>
-    </section>
-
-    <section class="section section--surface" id="values">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <span class="overline">Values</span>
-          <h2>What guides every decision</h2>
-          <hr class="rule">
-        </div>
-        {{ content_values }}
       </div>
     </section>
 
@@ -176,21 +154,16 @@ alternate_pt: index.html
       </div>
     </section>
 
-    <section class="section section--navy" id="contact">
-      <div class="container split">
-        <div>
-          <span class="overline">Contact</span>
-          <h2>Book your appointment</h2>
-          <hr class="rule">
-          <p class="lead">Message our team on WhatsApp and we will find a time that fits your routine. We speak English, Japanese and Portuguese.</p>
-          <p><a class="btn btn--ghost btn--lg" href="{{ site_whatsapp_url }}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
-          <p class="cta-prova">{{ avaliacoes_selo_en }}</p>
+    <section class="section section--surface" id="contact">
+      <div class="container container--narrow section-head section-head--center" style="margin-bottom:0">
+        <span class="overline">Contact</span>
+        <h2>Book your appointment</h2>
+        <hr class="rule">
+        <p class="lead">Message our team on WhatsApp and we will find a time that fits your routine. We speak English, Japanese and Portuguese.</p>
+        <div class="cta-final__acoes">
+          <a class="btn btn--primary btn--lg" href="{{ site_whatsapp_url }}" target="_blank" rel="noopener">Message us on WhatsApp</a>
+          <a class="btn btn--ghost btn--lg" href="{{ prefixo }}en/contact.html">Address and opening hours</a>
         </div>
-        <address class="bloco-contato">
-          <p><strong>Address</strong><br>{{ site_endereco_rua }}<br>{{ site_endereco_bairro }} &middot; {{ site_endereco_cidade }}/{{ site_endereco_uf }}</p>
-          <p><strong>Opening hours</strong><br>Monday to Friday, 9am – 7pm<br>Saturday, 9am – 1pm</p>
-          <p><a href="{{ site_maps_url }}" target="_blank" rel="noopener">Open in Google Maps</a><br>
-             <a href="{{ prefixo }}en/contact.html">Contact page</a></p>
-        </address>
+        <p class="cta-prova">{{ avaliacoes_selo_en }}</p>
       </div>
     </section>

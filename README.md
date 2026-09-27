@@ -160,7 +160,7 @@ build de novo.** `.nojekyll` na raiz desliga o processamento Jekyll do Pages.
 - [ ] Coordenadas e endereço reais no JSON-LD; remover o `xfail` de `test_json_ld_nao_contem_dado_pendente`
 - [ ] ID do GA4 preenchido e o bloco descomentado em `src/partials/head.html`
 - [ ] Search Console verificado e `sitemap.xml` submetido
-- [ ] Textos clínicos em inglês validados pela Dra. junto com a versão em português — e então remover `noindex: true` do front-matter das páginas EN
+- [ ] Textos clínicos em inglês validados pela Dra. junto com a versão em português, inclusive a tradução do texto dela em `src/pages/en/dr-cintia.html` — e então remover `noindex: true` do front-matter das páginas EN
 - [ ] Política de privacidade em inglês revisada pelo advogado junto com a versão em português
 - [ ] `base_path` de volta para `/` ao sair do GitHub Pages para o domínio próprio
 - [ ] Lighthouse mobile na Home: Performance ≥ 90, Acessibilidade ≥ 95, SEO ≥ 95

@@ -13,21 +13,17 @@ alternate_pt: contato.html
           <h1>Contact and location</h1>
           <hr class="rule">
           <p class="lead">We are on Avenida Paulista, São Paulo. We speak Portuguese, Japanese and English.</p>
+          <p><a class="btn btn--primary btn--lg" href="{{ site_whatsapp_url }}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
         </div>
 
-        <div class="contato-grid">
-          <div>
-            <h2>Booking</h2>
-            <p>WhatsApp is the fastest channel. You can also write by email and we will reply during business hours.</p>
-            <p class="contato-acoes">
-              <a class="btn btn--primary" href="{{ site_whatsapp_url }}" target="_blank" rel="noopener">Message us on WhatsApp</a>
-              <a class="btn btn--ghost" href="{{ site_maps_url }}" target="_blank" rel="noopener">Get directions</a>
-            </p>
-
-            <h2>Care in other languages</h2>
-            <p>Appointments can be conducted in Portuguese, Japanese or English. <a href="{{ prefixo }}en/japanese-speaking-dentist.html" lang="ja">日本語での対応について</a>.</p>
+        <div class="contato-local">
+          <div class="contato-local__mapa">
+            <a class="mapa" href="{{ site_maps_url }}" target="_blank" rel="noopener">
+              <img src="{{ prefixo }}assets/mapa.svg" alt="Map of the area around the clinic at Praça Oswaldo Cruz, where Avenida Paulista begins, between Brigadeiro, Vergueiro and Paraíso metro stations" width="1600" height="700" fetchpriority="high" decoding="async">
+              <span class="mapa__selo">Open in Google Maps</span>
+            </a>
+            <p class="mapa__nota">Map: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
           </div>
-
           <address class="contato-info">
             <h2>Address</h2>
             <p>{{ site_endereco_rua }}<br>{{ site_endereco_bairro }}<br>{{ site_endereco_cidade }}/{{ site_endereco_uf }} &middot; {{ site_endereco_cep }}</p>
@@ -48,20 +44,16 @@ alternate_pt: contato.html
             </p>
           </address>
         </div>
-      </div>
-    </section>
 
-    <section class="section section--surface">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <span class="overline">Location</span>
-          <h2>Getting here</h2>
-          <hr class="rule">
+        <div class="contato-grid">
+          <div>
+            <h2>Booking</h2>
+            <p>WhatsApp is the fastest channel. You can also <a href="mailto:{{ site_email }}">write by email</a> and we will reply during business hours.</p>
+          </div>
+          <div>
+            <h2>Care in other languages</h2>
+            <p>Appointments can be conducted in Portuguese, Japanese or English. <a href="{{ prefixo }}en/japanese-speaking-dentist.html" lang="ja">日本語での対応について</a>.</p>
+          </div>
         </div>
-        <a class="mapa" href="{{ site_maps_url }}" target="_blank" rel="noopener">
-          <img src="{{ prefixo }}assets/mapa.svg" alt="Map of the area around the clinic at Praça Oswaldo Cruz, where Avenida Paulista begins, between Brigadeiro, Vergueiro and Paraíso metro stations" width="1600" height="700" loading="lazy" decoding="async">
-          <span class="mapa__selo">Open in Google Maps</span>
-        </a>
-        <p class="mapa__nota">Map: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
       </div>
     </section>
