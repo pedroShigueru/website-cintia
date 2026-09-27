@@ -668,6 +668,21 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 }
 .horarios span:last-child { color: var(--ink-soft); }
 .contato-grid a:not(.btn) { color: var(--gold-text); border-bottom: 1px solid var(--gold); }
+.contato-info h2 { font-size: 1.375rem; margin-bottom: 1rem; }
+.contato-info h2 ~ h2 { margin-top: 2.25rem; }
+.contato-info a { color: var(--gold-text); border-bottom: 1px solid var(--gold); }
+
+/* Mapa ao lado de endereco, horarios e canais. */
+.contato-local { display: grid; gap: 2.5rem; margin-bottom: clamp(3.5rem, 7vw, 5rem); }
+@media (min-width: 820px) {
+  .contato-local { grid-template-columns: 1.5fr 1fr; gap: clamp(3rem, 5vw, 4.5rem); }
+  /* O mapa acompanha a altura da coluna de dados: numa faixa 16:7 ele
+     ficaria baixo ao lado de uma coluna alta. O recorte fica no centro,
+     onde esta a clinica. */
+  .contato-local__mapa { display: flex; flex-direction: column; }
+  .contato-local__mapa .mapa { flex: 1; }
+  .contato-local__mapa .mapa img { height: 100%; min-height: 22rem; aspect-ratio: auto; }
+}
 /* Em japones o navegador quebra entre quaisquer dois caracteres; num link
    curto isso deixa um caractere sozinho na linha de baixo. */
 a[lang="ja"] { word-break: keep-all; }
@@ -675,12 +690,17 @@ a[lang="ja"] { word-break: keep-all; }
 /* ===== Mapa ===== */
 .mapa { display: block; position: relative; border-radius: var(--radius); overflow: hidden; }
 .mapa img { width: 100%; aspect-ratio: 16/7; object-fit: cover; }
+/* No celular a faixa 16:7 encolheria os rotulos a ~5px: recorte quadrado,
+   centrado na clinica, que fica no meio do mapa. */
+@media (max-width: 759px) { .mapa img { aspect-ratio: 1; } }
 .mapa__selo {
   position: absolute; left: 1.5rem; bottom: 1.5rem;
   background: var(--navy); color: #FFF; padding: .75rem 1.25rem;
   font-size: .875rem; border-radius: var(--radius);
 }
 .mapa__nota { margin-top: 1rem; font-size: .8125rem; color: var(--ink-soft); text-align: center; }
+.mapa__nota a { border-bottom: 1px solid var(--gray); }
+.mapa__nota a:hover { color: var(--navy); }
 
 /* ===== Logo real (SVG) ===== */
 /* Duas variantes, uma por tipo de fundo:

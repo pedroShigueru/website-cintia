@@ -111,7 +111,6 @@ Os arquivos em `assets/` são **stock do Pexels**, presentes só para o site nã
 | `assets/reabilitacao.jpg` | reabilitação oral | WebP 800×600 |
 | `assets/estetica.jpg` | lentes e facetas | WebP 800×600 |
 | `assets/casoN-antes/depois.jpg` | casos reais **autorizados** | WebP 800×600, mesmo enquadramento no par |
-| `assets/mapa.jpg` | captura do mapa da localização | WebP 1600×700 |
 | `assets/tratamentos-topo.webp` | consultório da clínica, foto ampla (topo da aba Tratamentos) | WebP 2400×1350 |
 | `assets/especialidade-*.webp` | uma foto por especialidade da aba Tratamentos | WebP 800×600 |
 
@@ -168,7 +167,7 @@ build de novo.** `.nojekyll` na raiz desliga o processamento Jekyll do Pages.
 - **Sem verde WhatsApp nos botões.** Branco sobre `#1EBE5D` mede 2,45:1 e reprova AA, além de destoar da paleta. Os CTAs usam navy, mantendo o ícone do WhatsApp.
 - **EB Garamond nos títulos, não Cormorant Garamond.** O circunflexo da Cormorant é alto e fica solto acima da letra ("Excelência" no H1 da home), e os traços finos somem nos títulos pequenos. Não é bug de navegador: está no desenho da fonte.
 - **Noto Sans JP no corpo do texto.** O site tem conteúdo em japonês de verdade; uma fonte só-latina o jogaria para a fonte de sistema, fora do design.
-- **Mapa como imagem estática**, não iframe, por desempenho. O iframe fica comentado em `src/pages/contato.html`.
+- **Mapa como SVG estático**, não iframe, por desempenho. `assets/mapa.svg` é desenhado por `tools/make_mapa.py` com dados do OpenStreetMap, nas cores do site; o crédito aos colaboradores do OpenStreetMap é obrigatório pela licença (ODbL) e aparece no mapa e na legenda. Rodar o script de novo atualiza as ruas.
 - **Páginas EN com `noindex`.** A tradução já cobre o site inteiro, mas o texto clínico ainda não passou pela validação da Dra.; indexar antes disso publica informação médica não revisada em outro idioma.
 - **Avaliações não são traduzidas.** São citações reais do Perfil no Google. Nas páginas EN elas aparecem no original, marcadas com `lang="pt-BR"` e acompanhadas de uma nota; reescrever a fala de um paciente em outro idioma e apresentá-la entre aspas seria falsear a citação.
 - **`/atendimento-em-japones.html` não estava na lista de páginas do briefing**, mas foi criada porque o briefing pede otimização para "dentista para japoneses em São Paulo" e sem página dedicada esse termo não tem onde ranquear.

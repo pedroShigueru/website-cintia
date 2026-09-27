@@ -103,21 +103,17 @@
           <h1>Contato e localização</h1>
           <hr class="rule">
           <p class="lead">Estamos na Av. Paulista, em São Paulo. Agende sua consulta pelo WhatsApp e nossa equipe encontra um horário para você.</p>
+          <p><a class="btn btn--primary btn--lg" href="https://wa.me/5511966499946?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
         </div>
 
-        <div class="contato-grid">
-          <div>
-            <h2>Agendamento</h2>
-            <p>O canal mais rápido é o WhatsApp. Se preferir, escreva por e-mail e retornamos em horário comercial.</p>
-            <p class="contato-acoes">
-              <a class="btn btn--primary" href="https://wa.me/5511966499946?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Falar no WhatsApp</a>
-              <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=-23.571948%2C-46.644056" target="_blank" rel="noopener">Como chegar</a>
-            </p>
-
-            <h2>Atendimento em outras línguas</h2>
-            <p>Atendemos em português, japonês e inglês. <a href="atendimento-em-japones.html" lang="ja">日本語での対応について</a>.</p>
+        <div class="contato-local">
+          <div class="contato-local__mapa">
+            <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=-23.571948%2C-46.644056" target="_blank" rel="noopener">
+              <img src="assets/mapa.svg" alt="Mapa da região da clínica, na Praça Oswaldo Cruz, início da Av. Paulista, entre as estações de metrô Brigadeiro, Vergueiro e Paraíso" width="1600" height="700" fetchpriority="high" decoding="async">
+              <span class="mapa__selo">Abrir no Google Maps</span>
+            </a>
+            <p class="mapa__nota">Mapa: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></p>
           </div>
-
           <address class="contato-info">
             <h2>Endereço</h2>
             <p>Praça Oswaldo Cruz, 47, conj. 43<br>Paraíso<br>São Paulo/SP &middot; 04004-070</p>
@@ -138,26 +134,17 @@
             </p>
           </address>
         </div>
-      </div>
-    </section>
 
-    <section class="section section--surface">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <span class="overline">Localização</span>
-          <h2>Como chegar</h2>
-          <hr class="rule">
+        <div class="contato-grid">
+          <div>
+            <h2>Agendamento</h2>
+            <p>O canal mais rápido é o WhatsApp. Se preferir, <a href="mailto:fukuokadentalclinic1@gmail.com">escreva por e-mail</a> e retornamos em horário comercial.</p>
+          </div>
+          <div>
+            <h2>Atendimento em outras línguas</h2>
+            <p>Atendemos em português, japonês e inglês. <a href="atendimento-em-japones.html" lang="ja">日本語での対応について</a>.</p>
+          </div>
         </div>
-        <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=-23.571948%2C-46.644056" target="_blank" rel="noopener">
-          <img src="assets/mapa.webp" alt="Mapa da localização da clínica na Av. Paulista" width="1920" height="1080" loading="lazy" decoding="async">
-          <span class="mapa__selo">Abrir no Google Maps</span>
-        </a>
-        <!-- TROCAR: imagem estática real do mapa (Google Static Maps API) ou, se o
-             desempenho permitir, substituir por um iframe do Google Maps:
-        <iframe title="Mapa da Fukuoka Dental Clinic" src="TROCAR" width="600" height="450"
-                style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        -->
-        <p class="mapa__nota">Usamos imagem estática em vez de mapa incorporado para não penalizar o carregamento da página. O link abre o Google Maps.</p>
       </div>
     </section>
   </main>
