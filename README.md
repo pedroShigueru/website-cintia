@@ -166,6 +166,7 @@ build de novo.** `.nojekyll` na raiz desliga o processamento Jekyll do Pages.
 
 - **Sem vídeo no hero.** MP4 no topo penaliza o LCP em mobile. Hero é imagem estática com `fetchpriority="high"`.
 - **Sem verde WhatsApp nos botões.** Branco sobre `#1EBE5D` mede 2,45:1 e reprova AA, além de destoar da paleta. Os CTAs usam navy, mantendo o ícone do WhatsApp.
+- **EB Garamond nos títulos, não Cormorant Garamond.** O circunflexo da Cormorant é alto e fica solto acima da letra ("Excelência" no H1 da home), e os traços finos somem nos títulos pequenos. Não é bug de navegador: está no desenho da fonte.
 - **Noto Sans JP no corpo do texto.** O site tem conteúdo em japonês de verdade; uma fonte só-latina o jogaria para a fonte de sistema, fora do design.
 - **Mapa como imagem estática**, não iframe, por desempenho. O iframe fica comentado em `src/pages/contato.html`.
 - **Páginas EN com `noindex`.** A tradução já cobre o site inteiro, mas o texto clínico ainda não passou pela validação da Dra.; indexar antes disso publica informação médica não revisada em outro idioma.
