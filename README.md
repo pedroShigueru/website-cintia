@@ -123,7 +123,7 @@ dentistas que não são a Dra. e aparecia como se fosse a recepção da clínica
 `estetica.webp` e `reabilitacao.webp` repetem as fotos das especialidades.
 Fotos do blog, uma por artigo (card e topo do artigo), também do Pexels:
 `blog-invisalign.webp` 13207280, `blog-implante.webp` 13207320 e
-`blog-clareamento.webp` 7800663. Cada artigo declara a sua em `imagem:` e
+`blog-clareamento.webp` 3845624. Cada artigo declara a sua em `imagem:` e
 `imagem_alt:` no front-matter; um artigo novo precisa das duas chaves.
 
 `assets/hero.mp4` e `assets/hero-poster.jpg` sobraram da versão anterior e podem ser removidos.
