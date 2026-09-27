@@ -480,11 +480,16 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .post-grid { display: grid; gap: 1.5rem; }
 @media (min-width: 760px) { .post-grid { grid-template-columns: repeat(3, 1fr); } }
 .post-card {
-  display: grid; align-content: start; gap: .75rem;
-  padding: 2rem; border-top: var(--rule); background: var(--surface);
-  transition: background-color .25s;
+  display: grid; grid-template-rows: auto 1fr;
+  background: var(--surface); border: 1px solid var(--gray); border-radius: var(--radius);
+  overflow: hidden; transition: border-color .25s;
 }
-.post-card:hover { background: var(--offwhite); }
+.post-card:hover { border-color: var(--gold); }
+.post-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.post-card__corpo { display: grid; align-content: start; gap: .75rem; padding: 1.75rem; }
+/* No indice do blog o titulo do card e h2 (hierarquia da pagina), na home e
+   h3: o tamanho e o mesmo, o de um titulo de card, e nao o de secao. */
+.post-card h2, .post-card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .post-card p { color: var(--ink-soft); font-size: .9375rem; }
 
 /* ===== Bloco de contato ===== */
@@ -683,6 +688,9 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .post-corpo p { font-size: 1.0625rem; }
 .post-corpo h2 { font-size: clamp(1.5rem, 2.5vw, 1.875rem); }
 .post-relacionado { margin-top: 4rem; padding-top: 2rem; border-top: var(--rule); }
+/* Foto do artigo entre o cabecalho e o texto. */
+.post-imagem { margin-block: 2.5rem 3rem; }
+.post-imagem img { width: 100%; border-radius: var(--radius); }
 .post-relacionado .overline { margin-bottom: 1rem; }
 
 /* ===== Contato ===== */
