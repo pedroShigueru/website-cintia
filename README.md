@@ -22,7 +22,7 @@ Editar sempre em `src/`:
 | `src/partials/` | Header, footer, barra de CTAs, `<head>` |
 | `src/layouts/` | Esqueletos: `base`, `treatment`, `post` e as variantes `treatment-en`, `post-en` |
 | `src/pages/` | Miolo de cada página, com front-matter |
-| `src/content/pt/` | Filosofia, missão e valores — texto da Dra., fonte única |
+| `src/content/pt/` | Filosofia, missão, valores e a apresentação da Dra. — texto dela, fonte única. O texto completo da página da Dra. está em `dra-cintia.txt`, e um teste garante que a página o reproduz sem alteração |
 | `src/content/en/` | Os mesmos textos em inglês |
 
 Um partial com sufixo `-en` (`header-en.html`) tem precedência sobre o padrão

@@ -1,6 +1,8 @@
 {
   "principal": [
-    { "rotulo": "Sobre", "url": "sobre.html" },
+    { "rotulo": "Início", "url": "index.html" },
+    { "rotulo": "A Clínica", "url": "sobre.html" },
+    { "rotulo": "Dra. Cíntia", "url": "dra-cintia.html" },
     { "rotulo": "Tratamentos", "url": "tratamentos.html" },
     { "rotulo": "Depoimentos", "url": "depoimentos.html" },
     { "rotulo": "Blog", "url": "blog/index.html" },

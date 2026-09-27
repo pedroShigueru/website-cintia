@@ -145,11 +145,16 @@ p + p { margin-top: 1.25em; }
 .site-header.is-scrolled { box-shadow: var(--shadow); }
 .site-header__inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 2rem; padding-block: 1rem;
+  gap: 1.5rem; padding-block: 1rem;
 }
 .logo { display: block; flex: none; }
-.site-nav { display: flex; gap: 1.75rem; font-size: .9375rem; }
-.site-nav a { color: var(--ink-soft); padding-block: .25rem; border-bottom: 1px solid transparent; }
+/* Sete abas no container de 1080px: o gap e o nowrap mantem cada rotulo numa
+   linha so ("A Clínica", "Dra. Cíntia"), sem esconder aba nenhuma. */
+.site-nav { display: flex; gap: 1.25rem; font-size: .9375rem; }
+.site-nav a {
+  color: var(--ink-soft); padding-block: .25rem; border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
 .site-nav a:hover, .site-nav a[aria-current="page"] {
   color: var(--navy); border-bottom-color: var(--gold);
 }
@@ -239,6 +244,9 @@ p + p { margin-top: 1.25em; }
 }
 @media (min-width: 1080px) {
   .site-header .cta-bar__item:not(.cta-bar__item--destaque) { display: none; }
+  /* Com sete abas no menu, o botao quebrava em duas linhas. Na barra fixa
+     do celular a quebra e desejavel: os tres botoes dividem 390px. */
+  .site-header .cta-bar__item { white-space: nowrap; }
 }
 
 .cta-bar-mobile {
@@ -451,6 +459,74 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .credenciais li::before {
   content: ""; position: absolute; left: 0; top: .7em;
   width: .625rem; border-top: var(--rule);
+}
+/* ===== Pagina da Dra. =====
+   O que mais a distingue (USP, Japao, Reino Unido, ITI) precisa ser lido na
+   primeira tela, e nao garimpado em oito paragrafos. */
+.section--perfil { padding-block: clamp(2.5rem, 4.5vw, 4rem) var(--space-section); }
+.perfil__titulos {
+  font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.35; color: var(--navy); margin-bottom: 2rem;
+}
+.split--topo { align-items: start; }
+
+/* Marcos: a formacao em quatro colunas, legivel em poucos segundos. */
+.marcos {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.5rem;
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+}
+@media (min-width: 900px) { .marcos { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
+.marco { padding-top: 1.5rem; border-top: var(--rule); }
+.marco .overline { margin-bottom: .625rem; }
+.marco__nome {
+  font-family: var(--font-display); font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.15; color: var(--navy);
+}
+.marco__nome + p { margin-top: .625rem; font-size: .9375rem; line-height: 1.55; color: var(--ink-soft); }
+
+/* Trajetoria: um trilho vertical com um ponto dourado por etapa. */
+.trajetoria { max-width: 62rem; }
+.trajetoria li {
+  position: relative; display: grid; gap: .75rem 3rem;
+  padding: 0 0 3rem 2.25rem; border-left: 1px solid var(--gray);
+}
+/* O trilho termina no ultimo ponto em vez de seguir ate o fim do texto. */
+.trajetoria li:last-child { padding-bottom: 0; border-left-color: transparent; }
+.trajetoria li::before {
+  content: ""; position: absolute; left: -5px; top: .35rem;
+  width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+}
+@media (min-width: 860px) { .trajetoria li { grid-template-columns: 16rem 1fr; } }
+.trajetoria .overline { margin-bottom: .5rem; }
+.trajetoria h3 { font-size: clamp(1.375rem, 2vw, 1.625rem); }
+
+/* Areas de atuacao: atalhos para a especialidade na aba Tratamentos. */
+.areas { display: flex; flex-wrap: wrap; gap: .625rem; margin-block: 1.75rem; }
+.areas a {
+  display: inline-block; padding: .5rem 1rem; font-size: .9375rem; color: var(--navy);
+  background: var(--surface); border: 1px solid var(--gray); border-radius: var(--radius);
+  transition: border-color .2s;
+}
+.areas a:hover { border-color: var(--gold); }
+
+.fecho-dra {
+  text-align: center; max-width: var(--container-narrow); margin: clamp(4rem, 8vw, 6rem) auto 0;
+  padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--gray);
+}
+.fecho-dra__frase {
+  font-family: var(--font-display); font-size: clamp(1.625rem, 3.2vw, 2.25rem);
+  line-height: 1.3; color: var(--navy); text-wrap: balance;
+}
+
+/* ===== Citacao da Dra. ===== */
+.citacao { text-align: center; }
+.citacao p {
+  font-family: var(--font-display); font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+  line-height: 1.35; color: var(--offwhite); text-wrap: balance;
+}
+.citacao footer {
+  margin-top: 2rem; font-size: .75rem; font-weight: 500; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--gold-light);
 }
 
 /* ===== Linha do tempo ===== */

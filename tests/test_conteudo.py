@@ -91,6 +91,36 @@ def test_texto_da_dra_nao_foi_alterado():
         assert frase in destino, f"texto da Dra. alterado: {frase}"
 
 
+def test_texto_da_dra_cintia_esta_integro_na_pagina(html_bruto):
+    """A pagina da Dra. reorganiza o texto dela em secoes, sem reescreve-lo.
+
+    Todo paragrafo de dra-cintia.txt (o texto como ela enviou) tem de aparecer
+    literalmente em dra-cintia.html. Ficam de fora os itens de lista, cujo
+    conteudo esta nos paragrafos, e as linhas de titulo e assinatura.
+    """
+    from html import unescape
+
+    fonte = (RAIZ / "dra-cintia.txt").read_text(encoding="utf-8")
+    paragrafos = [
+        bloco.strip()
+        for bloco in fonte.split("\n\n")
+        # Linhas com " | " sao titulo e assinatura: a pagina as diagrama
+        # (rotulo, subtitulo com "·"), sem mudar as palavras.
+        if len(bloco.strip()) > 80
+        and not bloco.lstrip().startswith("*")
+        and " | " not in bloco
+    ]
+    paragrafos.append(
+        "Uma formação internacional. Ciência e experiência clínica. Precisão em cada detalhe."
+    )
+    assert len(paragrafos) >= 9, "dra-cintia.txt perdeu paragrafos"
+
+    pagina = unescape(re.sub(r"<[^>]+>", " ", html_bruto["dra-cintia.html"]))
+    pagina = re.sub(r"\s+", " ", pagina)
+    faltando = [p[:60] for p in paragrafos if re.sub(r"\s+", " ", p) not in pagina]
+    assert faltando == [], f"texto da Dra. ausente ou alterado: {faltando}"
+
+
 def test_paginas_com_texto_medico_tem_marcador_de_revisao():
     """Todo texto clinico escrito pela equipe precisa ser validado pela Dra."""
     pastas = [
