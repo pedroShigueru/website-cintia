@@ -267,6 +267,8 @@ p + p { margin-top: 1.25em; }
 .cta-bar-mobile .cta-bar { justify-content: center; }
 .cta-bar-mobile .cta-bar__item { flex: 1; justify-content: center; max-width: 12rem; }
 .cta-bar-mobile .cta-bar__item span { font-size: .8125rem; }
+/* Tres botoes em 390px: "Agendar consulta" quebrava em duas linhas. */
+.cta-bar-mobile .cta-bar__extra { display: none; }
 @media (min-width: 1080px) { .cta-bar-mobile { display: none; } }
 /* Espaco para a barra fixa nao cobrir o fim da pagina. */
 @media (max-width: 1079px) { body { padding-bottom: 4.5rem; } }
@@ -354,6 +356,17 @@ p + p { margin-top: 1.25em; }
 .hero::after {
   content: ""; grid-area: 1/1;
   background: linear-gradient(100deg, rgba(10,31,58,.94) 0%, rgba(10,31,58,.78) 45%, rgba(10,31,58,.3) 100%);
+}
+/* No desktop o texto ocupa so a metade esquerda: o veu escuro fica atras
+   dele e some antes da Dra., que esta a direita. Medido: o texto fica acima
+   de 6,5:1 de 1080px a 1920px. No celular o texto cobre a foto inteira e o
+   veu de cima continua valendo. */
+@media (min-width: 860px) {
+  .hero::after {
+    background: linear-gradient(100deg,
+      rgba(10,31,58,.93) 0%, rgba(10,31,58,.88) 50%,
+      rgba(10,31,58,.5) 64%, rgba(10,31,58,.1) 80%, rgba(10,31,58,0) 100%);
+  }
 }
 .hero__conteudo {
   grid-area: 1/1; z-index: 1; align-self: center;

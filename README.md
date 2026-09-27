@@ -117,6 +117,10 @@ Os arquivos em `assets/` são **stock do Pexels**, presentes só para o site nã
 As fotos da aba Tratamentos também são do Pexels (licença livre, sem atribuição):
 topo 6812453, estética 6812501, reabilitação 39377366, implantodontia 6502343,
 ortodontia 11887613, laser 6529113. O número é o ID em `pexels.com/photo/<id>`.
+Também do Pexels: `clareamento.webp` 5622271 e `clinica.webp` 4269268, um
+consultório sem pessoas. A foto anterior de `clinica.webp` mostrava duas
+dentistas que não são a Dra. e aparecia como se fosse a recepção da clínica.
+`estetica.webp` e `reabilitacao.webp` repetem as fotos das especialidades.
 
 `assets/hero.mp4` e `assets/hero-poster.jpg` sobraram da versão anterior e podem ser removidos.
 
