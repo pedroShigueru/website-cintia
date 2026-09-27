@@ -443,7 +443,25 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .depo footer { margin-top: 1.5rem; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
 
 /* ===== Faixa de atendimento em japones ===== */
-.faixa-jp { background: var(--gray); }
+/* O cinza chapado deixava a faixa apagada. A marca 日本語対応 em escrita
+   vertical e o unico gesto de identidade japonesa do layout: decorativa,
+   fora do leitor de tela (o h2 ja diz o mesmo em portugues). */
+.faixa-jp__grade { display: grid; gap: 1.5rem; justify-content: center; }
+.faixa-jp__marca {
+  font-family: var(--font-body); font-weight: 400; line-height: 1;
+  font-size: 1.75rem; letter-spacing: .35em; color: var(--gold-text);
+}
+@media (min-width: 760px) {
+  .faixa-jp__grade {
+    grid-template-columns: auto minmax(0, 36rem); align-items: center;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .faixa-jp__marca {
+    writing-mode: vertical-rl; font-size: clamp(2.75rem, 5vw, 4rem);
+    letter-spacing: .25em; padding-left: clamp(2rem, 4vw, 3rem);
+    border-left: var(--rule);
+  }
+}
 
 /* ===== Cards de post ===== */
 .post-grid { display: grid; gap: 1.5rem; }
