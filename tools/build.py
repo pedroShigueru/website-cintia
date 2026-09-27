@@ -321,6 +321,9 @@ ROTULOS_SKIP = {"pt": "Ir para o conteúdo", "en": "Skip to content"}
 
 MENU = re.compile(r'(<nav class="site-nav".*?</nav>)', re.DOTALL)
 
+# Pastas que sao a raiz de uma versao do site, e nao uma secao dele.
+PASTAS_DE_IDIOMA = ("en/",)
+
 
 def _marcar_pagina_atual(header: str, url: str, prefixo: str) -> str:
     """Adiciona aria-current="page" ao item de menu da pagina em exibicao.
@@ -330,17 +333,24 @@ def _marcar_pagina_atual(header: str, url: str, prefixo: str) -> str:
     que aponta para a home em todas as paginas.
 
     A secao e a pasta inteira, nao so o primeiro segmento: em en/blog/x.html
-    o pai e en/blog, e nao en.
+    o pai e en/blog, e nao en. A pasta de idioma nao conta como secao: sem
+    isso en/privacy.html, fora do menu, acenderia "Home" (en/index.html).
+
+    A ordem e explicita — a propria pagina antes da secao —, e nao um set:
+    en/about.html e en/index.html tem o mesmo tamanho, e ordenar um set por
+    tamanho deixava o desempate por conta do hash, que muda a cada execucao.
     """
-    alvos = {url}
-    if "/" in url:
-        secao = url.rsplit("/", 1)[0]
-        alvos.add(f"{secao}.html")        # tratamentos/x.html -> tratamentos.html
-        alvos.add(f"{secao}/index.html")  # blog/x.html       -> blog/index.html
+    alvos = [url]
+    idioma = next((p for p in PASTAS_DE_IDIOMA if url.startswith(p)), "")
+    relativa = url[len(idioma):]
+    if "/" in relativa:
+        secao = idioma + relativa.rsplit("/", 1)[0]
+        alvos.append(f"{secao}.html")        # tratamentos/x.html -> tratamentos.html
+        alvos.append(f"{secao}/index.html")  # blog/x.html       -> blog/index.html
 
     def marcar(bloco: re.Match) -> str:
         texto = bloco.group(1)
-        for alvo in sorted(alvos, key=len, reverse=True):
+        for alvo in alvos:
             href = f'href="{prefixo}{alvo}"'
             if href in texto:
                 return texto.replace(href, f"{href} aria-current=\"page\"", 1)

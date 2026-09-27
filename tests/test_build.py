@@ -291,6 +291,55 @@ class TestContextoDePagina:
         html = build.construir(raiz)["tratamentos/invisalign.html"]
         assert '<a href="../tratamentos.html" aria-current="page">T</a>' in html
 
+    def _projeto_en_com_home_no_menu(self, tmp_path):
+        raiz = _montar_projeto(tmp_path)
+        (raiz / "src" / "partials" / "header-en.html").write_text(
+            '<nav class="site-nav">'
+            '<a href="{{ prefixo }}en/index.html">Home</a>'
+            '<a href="{{ prefixo }}en/about.html">About</a>'
+            "</nav>",
+            encoding="utf-8",
+        )
+        en = raiz / "src" / "pages" / "en"
+        en.mkdir()
+        for nome in ("index", "about", "privacy"):
+            (en / f"{nome}.html").write_text(
+                f"---\ntitle: {nome}\nlang: en\n---\n<main>x</main>", encoding="utf-8"
+            )
+        return raiz
+
+    def test_pasta_de_idioma_nao_e_secao_pai(self, tmp_path):
+        """en/ e a raiz da versao em ingles, nao uma secao.
+
+        Uma pagina fora do menu, como en/privacy.html, nao acende "Home".
+        """
+        raiz = self._projeto_en_com_home_no_menu(tmp_path)
+        html = build.construir(raiz)["en/privacy.html"]
+        assert "aria-current" not in html
+
+    def test_pagina_do_menu_se_marca_em_qualquer_ordem_de_hash(self, tmp_path):
+        """en/about.html e en/index.html tem o mesmo tamanho de nome.
+
+        O desempate nao pode depender da ordem de um set, que muda a cada
+        execucao do Python.
+        """
+        import os
+        import subprocess
+
+        raiz = self._projeto_en_com_home_no_menu(tmp_path)
+        codigo = (
+            "import sys; sys.path.insert(0, sys.argv[1]); import build; from pathlib import Path;"
+            "print(build.construir(Path(sys.argv[2]))['en/about.html'])"
+        )
+        for semente in ("1", "2", "3", "4"):
+            html = subprocess.run(
+                [sys.executable, "-c", codigo, str(Path(build.__file__).parent), str(raiz)],
+                capture_output=True, text=True, check=True,
+                env={**os.environ, "PYTHONHASHSEED": semente},
+            ).stdout
+            assert 'en/about.html" aria-current="page">About' in html, semente
+            assert 'en/index.html" aria-current' not in html, semente
+
     def test_seletor_de_idioma_marca_a_lingua_ativa(self, tmp_path):
         raiz = _montar_projeto(tmp_path)
         (raiz / "src" / "partials" / "header.html").write_text(
