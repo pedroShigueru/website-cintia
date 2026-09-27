@@ -51,6 +51,8 @@ img, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button, input, select { font: inherit; }
+/* Sem isso o ® de Invisalign® abre a linha em que aparece. */
+sup { line-height: 0; }
 
 :focus-visible { outline: 2px solid var(--gold-text); outline-offset: 3px; }
 .section--navy :focus-visible,
@@ -383,6 +385,14 @@ p:has(> .btn:only-child) { margin-top: 2.75rem; }
 .tratamentos-grid { display: grid; gap: 1.5rem; }
 @media (min-width: 680px) { .tratamentos-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .tratamentos-grid { grid-template-columns: repeat(3, 1fr); } }
+/* Cinco cards numa grade de tres deixavam um buraco na segunda linha:
+   com exatamente cinco, dois largos em cima e tres embaixo. */
+@media (min-width: 680px) {
+  .tratamentos-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .tratamentos-grid:has(> :nth-child(5):last-child) > * { grid-column: span 2; }
+  .tratamentos-grid:has(> :nth-child(5):last-child) > :nth-child(-n+2) { grid-column: span 3; }
+  .tratamentos-grid:has(> :nth-child(5):last-child) > :nth-child(-n+2) img { aspect-ratio: 16/9; }
+}
 .tratamento-card {
   display: grid; grid-template-rows: auto 1fr;
   background: var(--offwhite); border: 1px solid var(--gray); border-radius: var(--radius);
@@ -750,6 +760,9 @@ a[lang="ja"] { word-break: keep-all; }
 }
 .video-depo__play svg { width: 3.5rem; height: 3.5rem; }
 .cta-prova { margin-top: 1.5rem; }
+.cta-final__acoes {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.5rem;
+}
 
 /* Cartoes de avaliacao com alturas iguais na Home, apesar de textos
    de tamanhos muito diferentes. Na pagina de depoimentos vao inteiros. */
