@@ -833,3 +833,28 @@ a[lang="ja"] { word-break: keep-all; }
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9;
   line-clamp: 9; overflow: hidden;
 }
+
+/* ===== Convenios e seguros japoneses (pagina de atendimento em japones) =====
+   Os nomes ficam em texto, nao em imagem: o Google le e o paciente acha a
+   empresa dele com Ctrl+F. */
+.convenios { display: grid; gap: 3rem; }
+@media (min-width: 860px) { .convenios { grid-template-columns: 2fr 1fr; gap: 4rem; } }
+.convenios h3 { margin-bottom: .25rem; }
+.convenios__sub {
+  font-size: .875rem; color: var(--ink-soft);
+  margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray);
+}
+.convenios__lista li {
+  position: relative; padding-left: 1.25rem; margin-bottom: .7rem;
+  font-size: .9375rem; break-inside: avoid;
+}
+.convenios__lista li::before {
+  content: ""; position: absolute; left: 0; top: .75em;
+  width: .5rem; border-top: var(--rule);
+}
+.convenios sup { color: var(--gold-text); font-weight: 600; }
+.convenios__lista--colunas { columns: 2; column-gap: 2rem; }
+@media (min-width: 600px) { .convenios__lista--colunas { columns: 3; } }
+.convenios__nota { font-size: .8125rem; color: var(--ink-soft); margin-top: 1rem; }
+.convenios__aviso { margin: 3rem 0 0; }
+.convenios__aviso a { color: var(--gold-text); border-bottom: 1px solid var(--gold); }
