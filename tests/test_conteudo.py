@@ -47,10 +47,10 @@ def test_nenhum_placeholder_critico_sobrou():
         pendentes.append("whatsapp_url: numero de exemplo, todos os CTAs vao para ele")
     if "fukuokadentalclinic.com.br" in site["base_url"]:
         pendentes.append("base_url: dominio presumido, usado em canonical/hreflang/sitemap")
-    if "query=-23.571948" not in site["maps_url"]:
+    if "/maps/place/Fukuoka+Dental+Clinic" not in site["maps_url"]:
         pendentes.append(
-            "maps_url: nao aponta para as coordenadas da clinica. O ideal e o "
-            "link da ficha no Google Business, que mostra avaliacoes e horario"
+            "maps_url: nao aponta para a ficha da clinica no Google, que mostra "
+            "nome, avaliacoes, horario e o botao de rotas"
         )
     assert pendentes == [], "Placeholders criticos:\n  - " + "\n  - ".join(pendentes)
 

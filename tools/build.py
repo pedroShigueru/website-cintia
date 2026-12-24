@@ -359,6 +359,15 @@ def _marcar_pagina_atual(header: str, url: str, prefixo: str) -> str:
     return MENU.sub(marcar, header)
 
 
+def _urls_de_idioma(url: str, lang: str, meta: dict) -> dict[str, str]:
+    """Destinos do seletor PT/EN, relativos a raiz (o header soma o prefixo)."""
+    if url.endswith("404.html"):
+        return {"url_pt": "index.html", "url_en": "en/index.html"}
+    if lang == "en":
+        return {"url_pt": meta.get("alternate_pt") or "index.html", "url_en": url}
+    return {"url_pt": url, "url_en": meta.get("alternate_en") or "en/index.html"}
+
+
 def _e_indexavel(pagina: Pagina) -> bool:
     return pagina.meta.get("noindex", "").lower() not in {"true", "sim", "1"}
 
@@ -413,6 +422,7 @@ def construir(raiz: Path) -> dict[str, str]:
             "lang": lang,
             "url": pagina.url,
             "url_absoluta": _url_absoluta(dados["site_base_url"], pagina.url),
+            "og_image": _url_absoluta(dados["site_base_url"], "assets/og.jpg"),
             # Caminho relativo ate a raiz. Mantem os links corretos em
             # subpastas sem depender de o site estar servido na raiz do dominio.
             # O front-matter pode sobrescrever: a 404 precisa de caminho
@@ -427,6 +437,9 @@ def construir(raiz: Path) -> dict[str, str]:
                 "" if _e_indexavel(pagina)
                 else '<meta name="robots" content="noindex, follow">'
             ),
+            # O seletor PT/EN leva a mesma pagina no outro idioma; sem
+            # contraparte (e na 404, servida sob qualquer URL), a home.
+            **_urls_de_idioma(pagina.url, lang, pagina.meta),
             "ativo_pt": "" if lang == "en" else 'aria-current="true"',
             "ativo_en": 'aria-current="true"' if lang == "en" else "",
             # O skip link vive no layout, fora dos partials traduzidos.

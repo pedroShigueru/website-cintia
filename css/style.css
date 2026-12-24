@@ -737,6 +737,11 @@ a[lang="ja"] { word-break: keep-all; }
   background: var(--navy); color: #FFF; padding: .75rem 1.25rem;
   font-size: .875rem; border-radius: var(--radius);
 }
+/* No recorte quadrado do celular o selo cobria o rotulo do metro Paraiso:
+   ali ele vira uma faixa abaixo do mapa. */
+@media (max-width: 759px) {
+  .mapa__selo { position: static; display: block; text-align: center; border-radius: 0; }
+}
 .mapa__nota { margin-top: 1rem; font-size: .8125rem; color: var(--ink-soft); text-align: center; }
 .mapa__nota a { border-bottom: 1px solid var(--gray); }
 .mapa__nota a:hover { color: var(--navy); }

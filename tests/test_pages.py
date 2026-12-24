@@ -1,5 +1,6 @@
 """Verificacoes de SEO e acessibilidade aplicadas a todas as paginas geradas."""
 import json
+import re
 
 MIN_DESCRICAO = 50
 MAX_DESCRICAO = 160
@@ -117,8 +118,13 @@ def test_dimensoes_declaradas_batem_com_o_arquivo(paginas):
 
 
 def test_nenhuma_referencia_a_jpg_remanescente(html_bruto):
-    """Os assets foram convertidos para WebP; .jpg indica referencia esquecida."""
-    sobras = [url for url, texto in html_bruto.items() if ".jpg" in texto]
+    """Os assets foram convertidos para WebP; .jpg indica referencia esquecida.
+
+    A excecao e a imagem de previa (og:image): JPG de proposito, o formato que
+    WhatsApp e redes sociais leem com mais garantia.
+    """
+    og_image = re.compile(r'<meta property="og:image" [^>]*>')
+    sobras = [url for url, texto in html_bruto.items() if ".jpg" in og_image.sub("", texto)]
     assert sobras == []
 
 

@@ -2,7 +2,7 @@
   "_comentario": "Avaliacoes reais do Perfil no Google, transcritas a mao. Para passar a atualizar sozinho, rode tools/fetch_reviews.py com GOOGLE_MAPS_API_KEY definida.",
   "nome_no_maps": "Fukuoka Dental Clinic – Paulista",
   "place_id": "",
-  "url_perfil": "https://www.google.com/maps/search/?api=1&query=-23.571948%2C-46.644056",
+  "url_perfil": "https://www.google.com/maps/place/Fukuoka+Dental+Clinic+%E2%80%93+Paulista/@-23.5717879,-46.6452464,17z/data=!4m6!3m5!1s0x94ce59ca706c37bf:0x64f98882ad7e1a16!8m2!3d-23.5717879!4d-46.6452464!16s%2Fg%2F11z4y69p7n",
   "nota": 5.0,
   "total": 29,
   "atualizado_em": "2026-08-11",
